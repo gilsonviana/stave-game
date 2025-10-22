@@ -1,0 +1,20 @@
+.Stave {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.StaveLine {
+  width: inherit;
+  height: 0.25rem;
+  background: #ddd;
+}
+
+.StaveClef {
+  width: 5rem;
+}
+
+.StaveClef img {
+  width: 100%;
+}
