@@ -13,17 +13,19 @@ const CLEFS = {
   bass: BassClef,
 };
 
-export const Stave = forwardRef(({ clef = "treble" }: StaveProps) => {
-  return (
-    <div className={styles.Stave}>
-      <div className={classnames(styles.StaveClef, styles[clef])}>
-        <img src={CLEFS[clef]} />
+export const Stave = forwardRef<HTMLDivElement, StaveProps>(
+  ({ clef = "treble" }, ref) => {
+    return (
+      <div className={styles.Stave} ref={ref}>
+        <div className={classnames(styles.StaveClef, styles[clef])}>
+          <img src={CLEFS[clef]} />
+        </div>
+        <div className={styles.StaveLine} />
+        <div className={styles.StaveLine} />
+        <div className={styles.StaveLine} />
+        <div className={styles.StaveLine} />
+        <div className={styles.StaveLine} />
       </div>
-      <div className={styles.StaveLine} />
-      <div className={styles.StaveLine} />
-      <div className={styles.StaveLine} />
-      <div className={styles.StaveLine} />
-      <div className={styles.StaveLine} />
-    </div>
-  );
-});
+    );
+  }
+);

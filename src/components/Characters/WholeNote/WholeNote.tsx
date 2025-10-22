@@ -3,9 +3,9 @@ import WholeNoteIcon from "../../../assets/MusicIcons/whole-note.png";
 import styles from "./WholeNote.module.css";
 import { CharacterBase } from "../types";
 
-export const WholeNote = ({ trackRef }: CharacterBase) => {
+export const WholeNote = ({ track }: CharacterBase) => {
   return (
-    <Character trackRef={trackRef}>
+    <Character track={track}>
       <div className={styles.CharacterWholeNote}>
         <img src={WholeNoteIcon} />
       </div>

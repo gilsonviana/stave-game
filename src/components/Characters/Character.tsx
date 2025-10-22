@@ -1,18 +1,28 @@
 import { CharacterBase } from "./types";
 import styles from "./Character.module.css";
 import { useRef } from "react";
+import { KeyboardListeners } from "../KeyboardListerners/KeyboardListeners";
 
 export const Character = ({
   children,
-  trackRef,
+  track,
 }: React.PropsWithChildren<CharacterBase>) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  console.log(trackRef);
+  if (!track) {
+    return null;
+  }
+
+  const handleArrowDown = () => {
+    if (!ref?.current) return;
+    ref.current.style.top = `${parseInt(ref.current.style.top || "0") + 10}px`;
+  }
 
   return (
-    <div ref={ref} className={styles.Character}>
-      {children}
-    </div>
+    <KeyboardListeners ref={ref} arrowDown={handleArrowDown} arrowUp={() => console.log('arrow up pressed')}>
+      <div ref={ref} className={styles.Character} style={{ top: track.top, left: track.left + track.width / 8 }}>
+        {children}
+      </div>
+    </KeyboardListeners>
   );
 };
