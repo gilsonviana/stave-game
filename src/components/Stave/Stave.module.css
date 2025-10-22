@@ -3,6 +3,7 @@
   flex-direction: column;
   gap: 0.75rem;
   width: 100%;
+  position: relative;
 }
 
 .StaveLine {
@@ -13,8 +14,18 @@
 
 .StaveClef {
   width: 5rem;
+  position: absolute;
 }
 
 .StaveClef img {
   width: 100%;
+}
+
+.StaveClef.bass {
+  top: -0.45rem;
+  left: 1rem;
+}
+
+.StaveClef.bass img {
+  width: 80%;
 }
